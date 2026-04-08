@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Custom Theme Tokens ── */
+@theme {
+  --color-astra-bg: #0a0e1a;
+  --color-astra-surface: #111827;
+  --color-astra-card: #1a2035;
+  --color-astra-border: #2a3456;
+  --color-astra-accent: #6366f1;
+  --color-astra-accent-light: #818cf8;
+  --color-astra-accent-glow: rgba(99, 102, 241, 0.25);
+  --color-astra-cyan: #22d3ee;
+  --color-astra-green: #34d399;
+  --color-astra-yellow: #fbbf24;
+  --color-astra-red: #f87171;
+  --color-astra-text: #e2e8f0;
+  --color-astra-text-muted: #94a3b8;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Base styles ── */
+body {
+  font-family: var(--font-sans);
+  background: var(--color-astra-bg);
+  color: var(--color-astra-text);
+  min-height: 100vh;
+  margin: 0;
+  /* animated mesh gradient background */
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 50%);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-astra-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-astra-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-astra-accent); }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--color-astra-accent-glow); }
+  50%      { box-shadow: 0 0 40px var(--color-astra-accent-glow), 0 0 60px rgba(99, 102, 241, 0.1); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+.spinner {
+  animation: spin 0.8s linear infinite;
+}

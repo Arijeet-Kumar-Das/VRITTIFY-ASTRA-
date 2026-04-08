@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+nltk
+numpy
+python-multipart
